@@ -1,0 +1,82 @@
+{
+  "name": "icones",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "author": "Anthony Fu <https://github.com/antfu>",
+  "license": "MIT",
+  "homepage": "https://github.com/Lyong2024/icons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lyong2024/icons.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lyong2024/icons/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "postinstall": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tsx scripts/prepare.ts",
+    "lint": "eslint .",
+    "dev": "vite --port 3000 --open",
+    "dev-pwa": "cross-env SW_DEV=true vite --port 3000",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tsx scripts/prepare.ts && cross-env NODE_ENV=production vite build",
+    "build:static": "cross-env NODE_OPTIONS=--max-old-space-size=4096 ICONS_STATIC=1 tsx scripts/prepare.ts && cross-env NODE_OPTIONS=--max-old-space-size=4096 ICONS_STATIC=1 NODE_ENV=production vite build && tsx scripts/static-pages.ts",
+    "test": "vitest",
+    "check:themes": "tsx node_modules/@sekiso/cli/src/cli.ts check --root src/sekiso"
+  },
+  "dependencies": {
+    "@antfu/utils": "^9.3.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@iconify/utils": "^3.1.7",
+    "@sekiso/core": "0.0.4",
+    "@sekiso/vue": "0.0.4",
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/vue": "0.1.0-beta.17",
+    "@vueuse/core": "^15.0.0",
+    "dexie": "^4.4.7",
+    "file-saver": "^2.0.5",
+    "fzf": "^0.5.2",
+    "gpu-icons-search": "^0.2.0",
+    "hotkeys-js": "^4.1.3",
+    "iconify-icon": "^3.0.5",
+    "prettier": "^3.10.1",
+    "ultrahtml": "^1.7.0",
+    "vue": "^3.5.46",
+    "vue-chemistry": "^0.2.2",
+    "vue-router": "^5.5.1"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@iconify/types": "^2.0.0",
+    "@sekiso/cli": "0.0.4",
+    "@types/file-saver": "^2.0.7",
+    "@types/node": "^25.9.5",
+    "@unocss/reset": "^66.13.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "client-zip": "^2.5.1",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-format": "^2.0.1",
+    "eslint-plugin-sekiso": "0.0.4",
+    "lru-cache": "^11.5.3",
+    "pathe": "^2.0.3",
+    "sax": "^1.6.1",
+    "shiki": "^4.6.0",
+    "svg-packer": "^1.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "unocss": "^66.13.0",
+    "unplugin-auto-import": "^21.1.0",
+    "unplugin-vue-components": "^32.1.0",
+    "vite": "^8.3.8",
+    "vite-plugin-pages": "^0.33.3",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.1",
+    "vue-tsc": "^3.3.14"
+  }
+}

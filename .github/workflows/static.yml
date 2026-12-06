@@ -1,0 +1,57 @@
+name: Static site
+
+# A tag is a snapshot you can unzip and open. No server rewrite is required.
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install
+
+      - name: Build static pages
+        run: pnpm run build:static
+
+      - name: Pack the site
+        run: zip -r icons-static.zip dist -x 'dist/**/.DS_Store'
+
+      - name: Upload the site
+        uses: actions/upload-artifact@v4
+        with:
+          name: icons-static
+          path: icons-static.zip
+          if-no-files-found: error
+
+      - name: Attach the site to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: icons-static.zip
+          generate_release_notes: true
+          body: |
+            Unzip `icons-static.zip` and serve the `dist` folder.
+
+            ```bash
+            cd dist
+            python -m http.server
+            ```
+
+            Nginx can use that same folder as its root. Leave the default index file as `index.html`. Each screen is a real page (`/`, `/settings/`, `/bag/`, `/collection/<id>/`), and the asset URLs are relative to the folder.

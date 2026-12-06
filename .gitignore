@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules
+dist
+dev-dist
+release
+*.tsbuildinfo
+
+# Generated from json/ by scripts/prepare.ts
+public/collections
+public/lib
+public/collections.json
+public/collections-meta.json
+public/llms.txt
+src/data/collections-info.json
+src/assets/collections.json
+collections-info.json
+collections-meta.json
+
+# Local scratch. The icon snapshot in json/ is source and stays tracked.
+temp/
+.codegraph
+.vscode
+
+# Logs and OS noise
+*.log
+yarn-error.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
