@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-在浏览器里即时搜索 [Iconify](https://iconify.design) 收录的开源图标。这个仓库是 Lyong2024 自己改过的备份：https://github.com/Lyong2024/icons
+在浏览器里搜索和复制开源图标。
 
 搜索本身不会请求 Iconify 的接口。复制出来的 URL 和 CSS 片段仍可能指向 https://api.iconify.design。在本应用里，单个图标是 `GET /{prefix}/{name}.svg`，由 Vite 的 dev/preview 服务器和 Netlify function 响应。纯静态的 `dist/` 里没有这些 SVG 文件，那里用 `/collections/{prefix}.json`。
 
@@ -93,7 +93,7 @@ public/collections/    由快照生成
 
 ## 来源
 
-浏览器基于 Anthony Fu 的 [Icônes](https://github.com/antfu/icones)。图标集和查找函数来自 Vjacheslav Trushkin 的 [Iconify](https://github.com/iconify/icon-sets)。这个仓库把二者收成一个应用。
+克隆自 https://github.com/antfu/icones
 
 ## 许可证
 

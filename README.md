@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-Instant, local icon search across the open-source sets published by [Iconify](https://iconify.design). This repository is Lyong2024's own modified backup: https://github.com/Lyong2024/icons
+Search and copy open-source icons in the browser.
 
 Search itself does not call the Iconify API. Copied URL and CSS snippets can still point at https://api.iconify.design. One icon on this app is `GET /{prefix}/{name}.svg`, answered by the Vite dev/preview server and by the Netlify function. A plain static `dist/` host does not contain those SVG files; use `/collections/{prefix}.json` there.
 
@@ -91,9 +91,9 @@ The themes draw their own interface icons (`carbon`, `lucide`, `ph`, `logos`, `l
 - `/bag#mdi:home,carbon:add` opens a shared bag
 - `/?theme=washi` selects a theme (`original`, `washi`, `geist`)
 
-## Credits
+## Source
 
-The explorer is based on [Icônes](https://github.com/antfu/icones) by Anthony Fu. The icon sets and the lookup helpers started from [Iconify](https://github.com/iconify/icon-sets) by Vjacheslav Trushkin. This tree vendors both into one application.
+Cloned from https://github.com/antfu/icones
 
 ## License
 

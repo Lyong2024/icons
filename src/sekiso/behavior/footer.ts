@@ -12,7 +12,7 @@ export const footer = defineBehavior({
   slots: slot => ({
     root: slot({}),
     author: slot({
-      attrs: () => external('https://github.com/antfu'),
+      attrs: () => external('https://github.com/Lyong2024/icons'),
     }),
     iconify: slot({
       attrs: () => external('https://iconify.design'),
